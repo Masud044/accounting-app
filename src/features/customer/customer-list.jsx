@@ -365,6 +365,8 @@ import { useHasPermission } from "@/hooks/use-permission";
 import { useCustomers } from "./queries";
 import AddCustomerSheet from "./add-customer-sheet";
 import UpdateCustomerSheet from "./update-customer-sheet";
+import { customerListGuide } from "../guide/customer/customer-guide";
+import { CustomerGuideSheet } from "../guide/customer/customer-guide-sheet";
 
 /* ═════════════ active row store (one id at a time) ═════════════ */
 const useActiveRowStore = create((set) => ({
@@ -734,6 +736,11 @@ export default function CustomerList() {
   const canCreate = useHasPermission("CUSTOMER_CREATE");
   const canEdit = useHasPermission("CUSTOMER_EDIT");
 
+  const guidePermissions = {
+  CUSTOMER_CREATE: canCreate,
+  CUSTOMER_EDIT: canEdit,
+};
+
   const {
     data: customers = [],
     isLoading,
@@ -894,6 +901,7 @@ export default function CustomerList() {
               </div>
             </div>
             <div className="flex items-center gap-2">
+               <CustomerGuideSheet guide={customerListGuide} can={guidePermissions} />
               <IconTip label="Refresh list">
                 <Button
                   variant="outline"
