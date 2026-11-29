@@ -760,6 +760,8 @@ import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empt
 import { useHasPermission } from "@/hooks/use-permission";
 
 import { useInventories, useDeleteInventory } from "./queries";
+import { inventoryListGuide } from "@/features/guide/inventory/inventory-guide";
+import { InventoryGuideSheet } from "@/features/guide/inventory/inventory-guide-sheet";
 
 // ── Table design constants (table-design skill) ──────────────────────────────
 const PHONE_BREAKPOINT = 800;      // pinned + 3 scrolling cols (~115px each) ≈ 800px
@@ -911,6 +913,12 @@ export default function InventoryList() {
   const canCreate = useHasPermission("INVENTORY_CREATE");
   const canEdit = useHasPermission("INVENTORY_EDIT");
   const canDelete = useHasPermission("INVENTORY_DELETE");
+
+  const guidePermissions = {
+  INVENTORY_CREATE: canCreate,
+  INVENTORY_EDIT: canEdit,
+  INVENTORY_DELETE: canDelete,
+};
 
   const { data: inventories = [], isLoading, isError, error, refetch, isFetching } = useInventories();
   const deleteMutation = useDeleteInventory();
@@ -1489,6 +1497,8 @@ export default function InventoryList() {
               </div>
             </div>
             <div className="flex items-center gap-2">
+
+              <InventoryGuideSheet guide={inventoryListGuide} can={guidePermissions} />
               <Button variant="outline" size="icon" className="bg-white border-gray-200" onClick={() => refetch()} disabled={isFetching}>
                 <RefreshCw className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} />
                 <span className="sr-only">Refresh</span>

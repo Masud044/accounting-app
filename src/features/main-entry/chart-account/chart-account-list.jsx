@@ -861,6 +861,8 @@ import { CHART_PERMS } from "./permissions";
 import { useChartOfAccounts } from "./queries";
 import AddChartSheet from "./add-chart-account-sheet";
 import UpdateChartSheet from "./update-chart-account-sheet";
+import { chartListGuide } from "@/features/guide/chart-of-account/chart-of-account-guide";
+import { ChartGuideSheet } from "@/features/guide/chart-of-account/chart-of-account-guide-sheet";
 
 // ── Table design constants (table-design skill) ──────────────────────────────
 // Pinned (select + id + name + actions ≈ 544px) + 3 scrolling cols (~115px each) ≈ 890px
@@ -1029,6 +1031,8 @@ export default function ChartList() {
   const canView = useHasPermission(CHART_PERMS.VIEW);
   const canCreate = useHasPermission(CHART_PERMS.CREATE);
   const canEdit = useHasPermission(CHART_PERMS.EDIT);
+
+  const guidePermissions = { CREATE: canCreate, EDIT: canEdit };
 
   const {
     data: accounts = [],
@@ -1552,6 +1556,7 @@ export default function ChartList() {
               </div>
             </div>
             <div className="flex items-center gap-2">
+              <ChartGuideSheet guide={chartListGuide} can={guidePermissions} />
               <Button variant="outline" size="icon" className="bg-white border-gray-200" onClick={() => refetch()} disabled={isFetching}>
                 <RefreshCw className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} />
                 <span className="sr-only">Refresh</span>

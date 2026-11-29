@@ -364,6 +364,8 @@ import { useHasPermission } from "@/hooks/use-permission";
 import { useSuppliers } from "./queries";
 import AddSupplierSheet from "./add-supplier-sheet";
 import UpdateSupplierSheet from "./update-supplier-sheet";
+import { supplierListGuide } from "../guide/supplier/supplier-guide";
+import { SupplierGuideSheet } from "../guide/supplier/supplier-guide-sheet";
 
 /* ═════════════ active row store (one id at a time) ═════════════ */
 const useActiveRowStore = create((set) => ({
@@ -733,6 +735,11 @@ export default function SupplierList() {
   const canCreate = useHasPermission("SUPPLIER_CREATE");
   const canEdit = useHasPermission("SUPPLIER_EDIT");
 
+  const guidePermissions = {
+  SUPPLIER_CREATE: canCreate,
+  SUPPLIER_EDIT: canEdit,
+};
+
   const {
     data: suppliers = [],
     isLoading,
@@ -893,6 +900,7 @@ export default function SupplierList() {
               </div>
             </div>
             <div className="flex items-center gap-2">
+               <SupplierGuideSheet guide={supplierListGuide} can={guidePermissions} />
               <IconTip label="Refresh list">
                 <Button
                   variant="outline"
