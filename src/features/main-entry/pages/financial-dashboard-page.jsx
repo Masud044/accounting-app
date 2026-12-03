@@ -188,10 +188,18 @@ function AccountBreakdownCard() {
     retry: 1,
   });
 
+  // const accountRows = useMemo(
+  //   () => [...(accountData || [])].sort((a, b) => Number(b.AMT) - Number(a.AMT)),
+  //   [accountData]
+  // );
+
   const accountRows = useMemo(
-    () => [...(accountData || [])].sort((a, b) => Number(b.AMT) - Number(a.AMT)),
-    [accountData]
-  );
+  () =>
+    (accountData || [])
+      .filter((r) => Number(r.AMT) > 0)
+      .sort((a, b) => Number(b.AMT) - Number(a.AMT)),
+  [accountData]
+);
 
   return (
     <Card>
