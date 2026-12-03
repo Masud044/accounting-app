@@ -530,7 +530,7 @@ const ExpenseStatementReport = () => {
 
   const handleApply = () => {
     if (!fromDate || !toDate) {
-      toast.error("From Date এবং To Date দুটোই দিতে হবে");
+      toast.error("From Date and To Date are required");
       return;
     }
     setApplied({ fromDate, toDate });
@@ -539,7 +539,7 @@ const ExpenseStatementReport = () => {
   // ── Excel export ─────────────────────────────────────────────────────────
   const handleExportExcel = () => {
     if (!rows.length) {
-      toast.warning("Export করার মতো কোনো data নেই");
+      toast.warning("No data available for export");
       return;
     }
 
