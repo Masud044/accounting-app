@@ -31,6 +31,8 @@ import { useCreateUser, useRoles } from "./queries";
 // import { useOwnerInfoList } from "@/features/setting/owner-info/queries";
 import EntityCombobox from "@/components/shared/entity-combobox";
 import MultiSelectCombobox from "@/components/shared/multi-select-combobox";
+import { userCreateGuide } from "../guide/user/user-guide";
+import { UserGuideSheet } from "../guide/user/user-guide-sheet";
 
 const formSchema = z.object({
   username: z.string().min(1, "Username is required").max(100),
@@ -111,7 +113,8 @@ export default function AddUserPage() {
 
   return (
     <SectionContainer>
-      <Breadcrumb className="mb-4">
+      <div className="mb-4 flex items-center justify-between gap-3">
+      <Breadcrumb >
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild><Link to="/">Dashboard</Link></BreadcrumbLink>
@@ -128,6 +131,8 @@ export default function AddUserPage() {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
+        <UserGuideSheet guide={userCreateGuide} />
+      </div>
 
       <Card className="max-w-2xl">
         <CardHeader>

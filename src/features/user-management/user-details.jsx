@@ -864,6 +864,8 @@ import {
 import ChangePasswordDialog from "./change-password-dialog";
 import UpdateUserDialog from "./update-user-dialog";
 import { SectionContainer } from "@/components/SectionContainer";
+import { userDetailsGuide } from "../guide/user/user-guide";
+import { UserGuideSheet } from "../guide/user/user-guide-sheet";
 
 const formatDate = (d) => {
   if (!d) return "—";
@@ -1260,7 +1262,8 @@ export default function UserDetailsPage() {
   return (
     <SectionContainer>
       {/* Breadcrumb */}
-      <Breadcrumb className="mb-4">
+      <div className="mb-4 flex items-center justify-between gap-3">
+      <Breadcrumb >
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild><Link to="/">Dashboard</Link></BreadcrumbLink>
@@ -1275,6 +1278,8 @@ export default function UserDetailsPage() {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
+        <UserGuideSheet guide={userDetailsGuide} />
+      </div>
 
       <div className="space-y-6">
         {/* ── Hero Card ── */}
