@@ -1825,6 +1825,8 @@ import { SearchInput } from "@/components/shared/search-input";
 
 import { useUsers, useDeleteUser, useActivateUser, useRoles } from "./queries";
 import ChangePasswordDialog from "./change-password-dialog";
+import { userListGuide } from "../guide/user/user-guide";
+import { UserGuideSheet } from "../guide/user/user-guide-sheet";
 
 /* ──────────────────────────────────────────────────────────────
    Constants & helpers
@@ -2690,6 +2692,7 @@ function PageHeader({ isFetching, onRefetch, onAdd }) {
           </div>
         </div>
         <div className="flex items-center gap-2">
+           <UserGuideSheet guide={userListGuide} />
           <Button type="button" variant="outline" size="icon" onClick={onRefetch} disabled={isFetching} aria-label="Refresh">
             <RefreshCw className={cn("size-4", isFetching && "animate-spin")} />
           </Button>
