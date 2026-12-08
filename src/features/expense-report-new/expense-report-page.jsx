@@ -259,11 +259,11 @@ export default function ExpenseReportPage() {
             <EmptyMedia variant="icon">
               <IconReportMoney />
             </EmptyMedia>
-            <EmptyTitle>Kono expense paoa jai nai</EmptyTitle>
-            <EmptyDescription>
-              Ei date range, project ba category-te kono expense voucher nai.
-              Filter bodle abar try koro.
-            </EmptyDescription>
+           <EmptyTitle>No expenses found</EmptyTitle>
+<EmptyDescription>
+  There are no expense vouchers for this date range, project, or category.
+  Try changing the filters.
+</EmptyDescription>
           </EmptyHeader>
         </Empty>
       )}

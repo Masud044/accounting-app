@@ -808,6 +808,7 @@ import IncomeReportPage from "./features/income-report-new/income-report-page";
 import ExpenseReportPage from "./features/expense-report-new/expense-report-page";
 import BalanceSheetPage from "./features/balance-report/balance-report-page";
 import { DashboardHomeTableTwo } from "./features/main-entry/components/DashboardHomeTableTwo";
+import SalesDashboard from "./features/sale-dashboard/sale-dashboard";
 
 // ── Dashboard Index — permission অনুযায়ী redirect (fully permission-based) ──
 const DashboardIndex = () => {
@@ -1683,6 +1684,14 @@ function App() {
   element={
     <ProtectedRoute anyPermission="BALANCE_SHEET_REPORT_VIEW">
       <BalanceSheetPage />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="sales-dashboard-performance"
+  element={
+    <ProtectedRoute anyPermission="SALES_DASHBOARD_PERFORMANCE_VIEW">
+      <SalesDashboard />
     </ProtectedRoute>
   }
 />
