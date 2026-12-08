@@ -215,13 +215,31 @@ export const useMonthlySummary = (year = new Date().getFullYear(), shedId) =>
     throwOnError: false,
   });
 
+// export const useDailyTrend = (
+//   year = new Date().getFullYear(),
+//   month = new Date().getMonth() + 1,
+//   shedId
+// ) =>
+//   useQuery({
+//     queryKey: [...eggProductionKeys.all, "daily-trend", year, month, shedId],
+//     queryFn:  () =>
+//       fetchJSON(`${BASE}/api/egg-production/daily-trend?${buildQS({ year, month, shedId })}`),
+//     staleTime: 5 * 60 * 1000,
+//     gcTime:    10 * 60 * 1000,
+//     refetchOnWindowFocus: false,
+//     retry: 2,
+//     retryDelay: (i) => Math.min(1000 * 2 ** i, 30000),
+//     throwOnError: false,
+//   });
+
+
 export const useDailyTrend = (
   year = new Date().getFullYear(),
-  month = new Date().getMonth() + 1,
+  month,            // null/undefined/"" = All (full year)
   shedId
 ) =>
   useQuery({
-    queryKey: [...eggProductionKeys.all, "daily-trend", year, month, shedId],
+    queryKey: [...eggProductionKeys.all, "daily-trend", year, month ?? "all", shedId],
     queryFn:  () =>
       fetchJSON(`${BASE}/api/egg-production/daily-trend?${buildQS({ year, month, shedId })}`),
     staleTime: 5 * 60 * 1000,
