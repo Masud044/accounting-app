@@ -15,6 +15,7 @@ export const MODULE_OPTIONS = [
   // Dashboard
   { value: "Dashboard Expense  Income", label: "Dashboard Expense  Income" },
   { value: "Sales and  Invoice", label: "  Sales and  Invoice Dashboard" },
+  { value: "Sales Dashboard Performance", label: "Sales Dashboard Performance" },
   { value: "Egg Production Summary", label: " Egg Production Summary Dashboard" },
   { value: "Approval Dashboard", label: "Approval Dashboard" },
 

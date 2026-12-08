@@ -536,7 +536,7 @@ import {
   TH, THN, TD, TDN, TD_CR, TD_EMPTY, TFN, NT, TAG, TAG_COLOR, LINE, LINE_BIG, CHK, STAT, STAT_BOX,
   STAT_LABEL, LI, LI_EMPTY, LED_SMALL, LNX, XLINK, ERR, MONO,
 } from '../components/aparUi.jsx';
-
+import { useValidatedGlDate } from '@/hooks/use-validated-gl-date';
 const TODAY = new Date().toISOString().slice(0, 10);
 const METHODS = ['Bank transfer', 'Cheque', 'Cash', 'Card'];
 // Advance lines always post to this one fixed control account — see
@@ -548,6 +548,21 @@ function an(list, code) {
   const f = list.find((a) => a.code === code);
   return f ? f.name : code;
 }
+
+
+/* ---------- GL period message under a date input ---------- */
+function GlDateNote({ gl, date }) {
+  if (gl.validating) return <div className="mt-[4px] text-[12px] text-apar-mute">Checking ledger period…</div>;
+  if (gl.rejected) return <div className="mt-[4px] text-[12px] text-apar-err">{gl.rejected.date} is not in an open AR period. Pick a valid date.</div>;
+  if (gl.isPeriodClosed) return <div className="mt-[4px] text-[12px] text-apar-err">AR period "{gl.periodStatus?.PERIOD_NAME}" is closed. Choose a date within an open period.</div>;
+  if (gl.noPeriodDefined) return <div className="mt-[4px] text-[12px] text-apar-warn">No ledger period is defined for {date}. Set up the period calendar first.</div>;
+  return null;
+}
+
+const glRejectMsg = (info) =>
+  info.closed
+    ? `AR period "${info.periodName}" is closed. Pick a date within an open period.`
+    : `No AR ledger period for ${info.date}. Pick a date within a defined period.`;
 
 export default function CustomerReceipts() {
   const [customers, setCustomers] = useState([]);
@@ -595,6 +610,10 @@ export default function CustomerReceipts() {
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => setToast(''), 3200);
   }
+
+  const glRcpt = useValidatedGlDate('AR', dt, setDt, (info) => showToast(glRejectMsg(info)));
+const glInv = useValidatedGlDate('AR', nDate, setNDate, (info) => showToast(glRejectMsg(info)));
+const glAdv = useValidatedGlDate('AR', aDt, setADt, (info) => showToast(glRejectMsg(info)));
 
   async function loadCustomerList() {
     const res = await api.get('/ar/customers');
@@ -654,7 +673,8 @@ export default function CustomerReceipts() {
   }
 
   async function doSettle() {
-    if (totals.s <= 0) return;
+   if (totals.s <= 0) return;
+  if (glRcpt.blocked) { showToast('Pick a receipt date within an open AR period.'); return; }
     const applications = Object.keys(sel).map((k) => ({ invoiceId: k, payNow: 0, fromAdvance: 0 }));
     let leftAdv = totals.a, leftCash = totals.c;
     for (const a of applications) {
@@ -696,6 +716,7 @@ export default function CustomerReceipts() {
   function removeLine(i) { setL((prev) => prev.filter((_, idx) => idx !== i)); }
 
   async function recordAdvance() {
+    if (glAdv.blocked) { setAErr('Pick a receipt date within an open AR period.'); return; }
     let badIdx = null;
     L.forEach((x, i) => { if (!(parseFloat(x.n) > 0) && badIdx === null) badIdx = i; });
     if (badIdx !== null) { setAErr(`Line ${badIdx + 1} needs an amount greater than zero. Fill it in or remove the line.`); return; }
@@ -738,6 +759,7 @@ export default function CustomerReceipts() {
 
   async function saveInvoice() {
     const no = nNo.trim(), e = setNErr;
+    if (glInv.blocked) { e('Pick an invoice date within an open AR period.'); return; }
     let badIdx = null;
     IL.forEach((x, i) => { if (!(parseFloat(x.n) > 0) && badIdx === null) badIdx = i; });
     if (!no) { e('Enter an invoice number.'); return; }
@@ -884,7 +906,11 @@ export default function CustomerReceipts() {
                 <div className={ADDBOX}>
                   <div className={ROW3}>
                     <div><label className="apar-label">Invoice number</label><input className={`apar-input ${MONO}`} value={nNo} onChange={(e) => setNNo(e.target.value)} placeholder="INV-2100" /></div>
-                    <div><label className="apar-label">Invoice date</label><input className="apar-input" type="date" value={nDate} onChange={(e) => setNDate(e.target.value)} /></div>
+                    <div>
+  <label className="apar-label">Invoice date</label>
+  <input className="apar-input" type="date" value={glInv.draft} onChange={(e) => glInv.onInputChange(e.target.value)} />
+  <GlDateNote gl={glInv} date={nDate} />
+</div>
                     <div><label className="apar-label">Due date</label><input className="apar-input" type="date" value={nDue} onChange={(e) => setNDue(e.target.value)} /></div>
                   </div>
                   <div className={ROW}>
@@ -964,7 +990,8 @@ export default function CustomerReceipts() {
 
                   <div className={ERR} role="alert">{nErr}</div>
                   <div className="flex gap-[10px]">
-                    <button type="button" className="apar-btn" onClick={saveInvoice}>Save invoice</button>
+                    <button type="button" className="apar-btn" disabled={glInv.blocked} onClick={saveInvoice}>Save invoice</button>
+                    {/* <button type="button" className="apar-btn" onClick={saveInvoice}>Save invoice</button> */}
                     <button type="button" className="apar-ghost" onClick={() => openAddBox(false)}>Cancel</button>
                   </div>
                 </div>
@@ -1034,7 +1061,13 @@ export default function CustomerReceipts() {
                 </div>
               </div>
               <div className={ROW2}>
-                <div><label className="apar-label">Receipt date</label><input className="apar-input" type="date" value={dt} onChange={(e) => setDt(e.target.value)} /></div>
+                {/* <div><label className="apar-label">Receipt date</label><input className="apar-input" type="date" value={dt} onChange={(e) => setDt(e.target.value)} /></div> */}
+               <div>
+  <label className="apar-label">Receipt date</label>
+  <input className="apar-input" type="date" value={glRcpt.draft} onChange={(e) => glRcpt.onInputChange(e.target.value)} />
+  <GlDateNote gl={glRcpt} date={dt} />
+</div>
+               
                 <div></div>
               </div>
 
@@ -1042,7 +1075,7 @@ export default function CustomerReceipts() {
                 <div className={LINE}><span>Selected invoices</span><span className={MONO}>{money(totals.s)}</span></div>
                 <div className={LINE}><span>Advance applied</span><span className={`${MONO} text-apar-ok`}>-{money(totals.a)}</span></div>
                 <div className={LINE_BIG}><span>Cash to receive</span><span className={MONO}>{money(totals.c)}</span></div>
-                <button className="apar-btn mt-[6px] w-full" disabled={totals.s <= 0 || settling} onClick={doSettle}>Receive selected invoices</button>
+                <button className="apar-btn mt-[6px] w-full" disabled={totals.s <= 0 || settling || glRcpt.blocked} onClick={doSettle}>Receive selected invoices</button>
               </div>
             </section>
           )}
@@ -1054,7 +1087,11 @@ export default function CustomerReceipts() {
                   <label className="apar-label">Deposit to account</label>
                   <select className="apar-select" value={aBank} onChange={(e) => setABank(e.target.value)}>{coa.bank.map((a) => <option key={a.code} value={a.code}>{a.code} · {a.name}</option>)}</select>
                 </div>
-                <div><label className="apar-label">Receipt date</label><input className="apar-input" type="date" value={aDt} onChange={(e) => setADt(e.target.value)} /></div>
+              <div>
+  <label className="apar-label">Receipt date</label>
+  <input className="apar-input" type="date" value={glRcpt.draft} onChange={(e) => glRcpt.onInputChange(e.target.value)} />
+  <GlDateNote gl={glRcpt} date={dt} />
+</div>
               </div>
               <div className={ROW2}>
                 <div>
@@ -1122,7 +1159,7 @@ export default function CustomerReceipts() {
               </div>
 
               <div className={ERR}>{aErr}</div>
-              <button className="apar-btn mt-[6px] w-full" onClick={recordAdvance}>Record advance</button>
+              <button className="apar-btn mt-[6px] w-full" disabled={glAdv.blocked} onClick={recordAdvance}>Record advance</button>
               <p className="mt-[12px] text-[13px] text-apar-mute">The advance is held as a customer credit balance. Switch to "Receive against invoices" to apply it when an invoice is raised.</p>
             </section>
           )}

@@ -5,7 +5,7 @@ export function useGlDateCheck(module, glDate) {
   const { data: periodStatus, isLoading, isFetching } =
     usePeriodStatusForDate(module, glDate);
 
-  // date pick kora ache ar server er answer ekhono ashe nai
+  // date pick kora ache ar server er answer ekhono ashe naivendor
   const checking = !!glDate && (isLoading || isFetching);
 
   const isPeriodClosed = !checking && periodStatus?.STATUS === "CLOSED";

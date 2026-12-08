@@ -425,6 +425,7 @@ export const NAV_ITEMS = [
       { to: "/dashboard/sale-dashboard", label: "Sales and Invoice", Icon: Home, requiredPermission: "SALE_DASHBOARD_VIEW" },
       { to: "/dashboard/egg-dashboard", label: "Egg Production Summary", Icon: FileText, requiredPermission: "EGG_DASHBOARD_VIEW" },
       { to: "/dashboard/approval-dashboard", label: "Approval Dashboard", Icon: Plus, requiredPermission: "APPROVAL_DASHBOARD_VIEW" },
+   { to: "/dashboard/sales-dashboard-performance", label: "Sales dashboard", Icon: BarChart3, requiredPermission: "SALES_DASHBOARD_PERFORMANCE_VIEW" },
     ],
   },
   {
