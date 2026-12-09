@@ -822,12 +822,12 @@ export default function FinancialDashboardPage() {
     <SectionContainer>
       <div className="py-5 space-y-6 bg-slate-50/30 min-h-screen">
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {/* <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <StatCard label="Total income"  value={fmtTaka(totals.totalIncome)} />
           <StatCard label="Total expense" value={fmtTaka(totals.totalExpense)} />
           <StatCard label="Net profit"    value={fmtTaka(totals.netProfit)} />
           <StatCard label="Profit margin" value={`${totals.profitMargin.toFixed(1)}%`} />
-        </div>
+        </div> */}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <MonthlyTrendCard />
