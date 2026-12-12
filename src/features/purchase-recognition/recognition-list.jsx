@@ -1363,6 +1363,7 @@ import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router-dom";
 import { Plus, Pencil, Trash2, Package, Wallet, Lock, Send, Clock, CheckCircle2, ClipboardList, Search, X } from "lucide-react";
 import axios from "axios";
+import { format } from "date-fns";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -1447,39 +1448,74 @@ export default function RecognitionListPage() {
     }
   };
 
+  // const handleCreateInventory = async (form) => {
+  //   setActionLoadingId(form.FORM_ID);
+  //   try {
+  //     const res = await axios.get(`${BASE}/${form.FORM_ID}`);
+  //     const full = res.data?.data;
+  //     if (!full) throw new Error("Form details not found.");
+
+  //     const bulkItems = (full.items || []).map((it) => ({
+  //       itemId: it.ITEM_ID,
+  //       itemName: it.ITEM_NAME,
+  //       qty: it.GRN_QTY,
+  //       receiveQty: it.QTY_RECV,
+  //       unitId: it.UNIT_ID,
+  //       unit: it.UOM,
+  //       price: it.UNIT_PRICE,
+  //     }));
+
+  //     navigate("/dashboard/inventory-create", {
+  //       state: {
+  //         purchaseFormId: full.FORM_ID,
+  //         poNumber: full.PO_NUMBER,
+  //         supplierId: full.SUPPLIER_ID,
+  //         invtDate: full.RECOGNITION_DATE,
+  //         bulkItems,
+  //       },
+  //     });
+  //   } catch (err) {
+  //     toast.error(err?.response?.data?.message || "Failed to load form for inventory.");
+  //   } finally {
+  //     setActionLoadingId(null);
+  //   }
+  // };
+
+
   const handleCreateInventory = async (form) => {
-    setActionLoadingId(form.FORM_ID);
-    try {
-      const res = await axios.get(`${BASE}/${form.FORM_ID}`);
-      const full = res.data?.data;
-      if (!full) throw new Error("Form details not found.");
+  setActionLoadingId(form.FORM_ID);
+  try {
+    const res = await axios.get(`${BASE}/${form.FORM_ID}`);
+    const full = res.data?.data;
+    if (!full) throw new Error("Form details not found.");
 
-      const bulkItems = (full.items || []).map((it) => ({
-        itemId: it.ITEM_ID,
-        itemName: it.ITEM_NAME,
-        qty: it.GRN_QTY,
-        receiveQty: it.QTY_RECV,
-        unitId: it.UNIT_ID,
-        unit: it.UOM,
-        price: it.UNIT_PRICE,
-      }));
+    const bulkItems = (full.items || []).map((it) => ({
+      itemId: it.ITEM_ID,
+      itemName: it.ITEM_NAME,
+      qty: it.GRN_QTY,
+      receiveQty: it.QTY_RECV,
+      unitId: it.UNIT_ID,
+      unit: it.UOM,
+      price: it.UNIT_PRICE,
+    }));
 
-      navigate("/dashboard/inventory", {
-        state: {
-          purchaseFormId: full.FORM_ID,
-          poNumber: full.PO_NUMBER,
-          supplierId: full.SUPPLIER_ID,
-          invtDate: full.RECOGNITION_DATE,
-          bulkItems,
-        },
-      });
-    } catch (err) {
-      toast.error(err?.response?.data?.message || "Failed to load form for inventory.");
-    } finally {
-      setActionLoadingId(null);
-    }
-  };
-
+    navigate("/dashboard/inventory-create", {          // ✅ create page
+      state: {
+        purchaseFormId: full.FORM_ID,
+        poNumber: full.PO_NUMBER,
+        supplierId: full.SUPPLIER_ID,
+        invtDate: full.RECOGNITION_DATE
+          ? format(new Date(full.RECOGNITION_DATE), "yyyy-MM-dd")   // ✅ ei line
+          : undefined,
+        bulkItems,
+      },
+    });
+  } catch (err) {
+    toast.error(err?.response?.data?.message || "Failed to load form for inventory.");
+  } finally {
+    setActionLoadingId(null);
+  }
+};
   const handleCreatePayment = async (form) => {
     setActionLoadingId(form.FORM_ID);
     try {
