@@ -18,6 +18,9 @@ export const ACTION_OPTIONS = [
   { value: "ASSIGN", label: "Assign" },
   { value: "RESTORE", label: "Restore" },
   { value: "ARCHIVE", label: "Archive" },
+  { value: "SEND_FOR_APPROVAL", label: "Send for Approval" },
+{ value: "CREATE_INVENTORY", label: "Create Inventory" },
+{ value: "CREATE_PAYMENT", label: "Create Payment" },
 ];
 
 /** "Project Statement" → "PROJECT_STATEMENT" */
