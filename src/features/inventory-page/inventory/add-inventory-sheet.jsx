@@ -909,7 +909,12 @@ export default function CreateInventoryPage() {
 
   useEffect(() => {
     setStoreId("1");
-    setInvDate(initialData?.invtDate || format(new Date(), "yyyy-MM-dd"));
+    // setInvDate(initialData?.invtDate || format(new Date(), "yyyy-MM-dd"));
+    setInvDate(
+  initialData?.invtDate
+    ? String(initialData.invtDate).slice(0, 10)
+    : format(new Date(), "yyyy-MM-dd")
+);
     setPoNo(initialData?.poNumber || "");
     setSupplierId(initialData?.supplierId ? String(initialData.supplierId) : "");
 
