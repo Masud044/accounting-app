@@ -809,10 +809,12 @@ import ExpenseReportPage from "./features/expense-report-new/expense-report-page
 import BalanceSheetPage from "./features/balance-report/balance-report-page";
 import { DashboardHomeTableTwo } from "./features/main-entry/components/DashboardHomeTableTwo";
 import SalesDashboard from "./features/sale-dashboard/sale-dashboard";
-import PayableInvoices from "./features/ap-ar/pages/PayableInvoices";
-import AdvanceToVendor from "./features/ap-ar/pages/AdvanceToVendor";
+import PayableInvoices from "./features/ap-ar/pages/payable-invoice/PayableInvoices";
+
 import IncomeVoucherPage from "./features/income-expense-voucher-report/income-page";
 import ExpenseVoucherPage from "./features/income-expense-voucher-report/expense-page";
+import VendorPayments from "./features/ap-ar/pages/VendorPayments";
+import { PayableInvoiceCreate, PayableInvoiceEdit } from "./features/ap-ar/pages/payable-invoice/InvoiceFormPage";
 
 // ── Dashboard Index — permission অনুযায়ী redirect (fully permission-based) ──
 const DashboardIndex = () => {
@@ -1605,14 +1607,14 @@ function App() {
    {/* ap-ar merged project */}
 
    {/* AP / AR */}
-{/* <Route
-  path="ap-ar/payable"
+<Route
+  path="ap-ar/vendor-advance"
   element={
     <ProtectedRoute anyPermission="AP_PAYMENT_VIEW">
       <VendorPayments />
     </ProtectedRoute>
   }
-/> */}
+/>
 
 <Route
   path="ap-ar/payable"
@@ -1622,14 +1624,30 @@ function App() {
     </ProtectedRoute>
   }
 />
+
+
 <Route
+  path="ap-ar/payable/new"
+  element={
+  <ProtectedRoute anyPermission="AP_PAYMENT_VIEW">
+    <PayableInvoiceCreate />
+    </ProtectedRoute>}
+/>
+<Route
+  path="ap-ar/payable/edit/:invoiceId"
+  element={
+  <ProtectedRoute anyPermission="AP_PAYMENT_VIEW">
+    <PayableInvoiceEdit />
+    </ProtectedRoute>}
+/>
+{/* <Route
   path="ap-ar/vendor-advance"
   element={
     <ProtectedRoute anyPermission="AP_PAYMENT_VIEW">
       <AdvanceToVendor />
     </ProtectedRoute>
   }
-/>
+/> */}
 <Route
   path="ap-ar/receivable"
   element={
