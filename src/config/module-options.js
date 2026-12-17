@@ -47,7 +47,8 @@ export const MODULE_OPTIONS = [
   { value: "Item Stock", label: "Item Stock" },
 
   // Account Report
-  { value: "Income Expense Voucher", label: "Income Expense Voucher Report" },
+   { value: "Expense Voucher Report", label: "Expense Voucher Report" },
+  { value: "Income Voucher Report", label: "Income Voucher Report" },
   { value: " Expense Report", label: " Expense Report" },
   { value: "Income Report", label: "Income Report" },
   { value: "Sale Expense Report", label: "Sale Expense Report" },
@@ -80,6 +81,7 @@ export const MODULE_OPTIONS = [
 
        // AP / AR
   { value: "AP Payment", label: "Vendor Payments (AP)" },
+  { value: "AP Advance", label: "Vendor Advance (AP)" },
   { value: "AR Receipt", label: "Customer Receipts (AR)" },
   { value: "AP AR Chart of Account", label: "AP AR Chart of Account" },
   { value: "AP Journal", label: "AP Journal" },
