@@ -766,7 +766,7 @@ import ProjectProfileReportList from "./features/project-management/report-proje
 import FinancialPage from "./features/financial-project/index";
 import ProjectProfilePage from "./features/project-management/index";
 import ProjectDetailPage from "./features/project-management/project-detail-page";
-import IncomeVoucherPage from "./features/income-expense-voucher-report";
+// import IncomeVoucherPage from "./features/income-expense-voucher-report";
 import AddUserPage from "./features/user-management/add-user-page";
 import EditUserPage from "./features/user-management/edit-user-page";
 import RolePermissionMatrix from "./features/users/role/role-permission-matrix";
@@ -795,7 +795,7 @@ import CreateInvoicePage from "./features/sale-invoice/create-sale-invoice-sheet
 import EditInvoicePage from "./features/sale-invoice/edit-sale-invoice-sheet";
 import FarmBudgetReportIndex from "./features/budget-report/index";
 import FarmBudgetReportPage from "./features/budget-report/budget-report-page";
-import VendorPayments from "./features/ap-ar/pages/VendorPayments";
+
 import CustomerReceipts from "./features/ap-ar/pages/CustomerReceipts";
 import ChartOfAccounts from "./features/ap-ar/pages/ChartOfAccounts";
 import GeneralLedger from "./features/ap-ar/pages/GeneralLedger";
@@ -809,6 +809,10 @@ import ExpenseReportPage from "./features/expense-report-new/expense-report-page
 import BalanceSheetPage from "./features/balance-report/balance-report-page";
 import { DashboardHomeTableTwo } from "./features/main-entry/components/DashboardHomeTableTwo";
 import SalesDashboard from "./features/sale-dashboard/sale-dashboard";
+import PayableInvoices from "./features/ap-ar/pages/PayableInvoices";
+import AdvanceToVendor from "./features/ap-ar/pages/AdvanceToVendor";
+import IncomeVoucherPage from "./features/income-expense-voucher-report/income-page";
+import ExpenseVoucherPage from "./features/income-expense-voucher-report/expense-page";
 
 // ── Dashboard Index — permission অনুযায়ী redirect (fully permission-based) ──
 const DashboardIndex = () => {
@@ -1090,14 +1094,31 @@ function App() {
     </ProtectedRoute>
   }
 />
-              <Route
+              {/* <Route
                 path="income-expense-voucher-report"
                 element={
                   <ProtectedRoute anyPermission="INCOME_EXPENSE_VOUCHER_REPORT_VIEW">
                     <IncomeVoucherPage />
                   </ProtectedRoute>
                 }
-              />
+              /> */}
+
+              <Route
+  path="expense-voucher-report"
+  element={
+    <ProtectedRoute anyPermission="EXPENSE_VOUCHER_REPORT_VIEW">
+      <ExpenseVoucherPage />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="income-voucher-report"
+  element={
+    <ProtectedRoute anyPermission="INCOME_VOUCHER_REPORT_VIEW">
+      <IncomeVoucherPage/>
+    </ProtectedRoute>
+  }
+/>
               <Route
                 path="trail-balance"
                 element={
@@ -1584,11 +1605,28 @@ function App() {
    {/* ap-ar merged project */}
 
    {/* AP / AR */}
-<Route
+{/* <Route
   path="ap-ar/payable"
   element={
     <ProtectedRoute anyPermission="AP_PAYMENT_VIEW">
       <VendorPayments />
+    </ProtectedRoute>
+  }
+/> */}
+
+<Route
+  path="ap-ar/payable"
+  element={
+    <ProtectedRoute anyPermission="AP_PAYMENT_VIEW">
+      <PayableInvoices/>
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="ap-ar/vendor-advance"
+  element={
+    <ProtectedRoute anyPermission="AP_PAYMENT_VIEW">
+      <AdvanceToVendor />
     </ProtectedRoute>
   }
 />

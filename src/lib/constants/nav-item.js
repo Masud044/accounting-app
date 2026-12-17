@@ -428,16 +428,35 @@ export const NAV_ITEMS = [
    { to: "/dashboard/sales-dashboard-performance", label: "Sales dashboard", Icon: BarChart3, requiredPermission: "SALES_DASHBOARD_PERFORMANCE_VIEW" },
     ],
   },
+
+ {
+    label: "Payable",
+    ItemIcon: Receipt,
+    links: [
+     { to: "/dashboard/ap-ar/payable", label: "Invoice", Icon: FileText, requiredPermission: "AP_PAYMENT_VIEW" },
+    { to: "/dashboard/ap-ar/vendor-advance", label: "Advance/Prepayment", Icon: Wallet, requiredPermission: "AP_PAYMENT_VIEW" },
+    { to: "/dashboard/payment-voucher", label: "Payment", Icon: FileText, requiredPermission: "PAYMENT_VOUCHER_VIEW" },
+   
+    { to: "/dashboard/supplier", label: "Supplier", Icon: Wrench, requiredPermission: "SUPPLIER_VIEW" },
+    { to: "/dashboard/expense-voucher-report", label: "Expense Voucher Report", Icon: FileText, requiredPermission: "EXPENSE_VOUCHER_REPORT_VIEW" },
+  
+  ]
+  },
+
+
+
+
   {
     label: "Voucher Entry",
     ItemIcon: Receipt,
     links: [
        { to: "/dashboard/home-table", label: "Approval Voucher", Icon: Home, requiredPermission: "HOME_VOUCHER_VIEW" },
-       { to: "/dashboard/ap-ar/payable", label: "Vendor Payments (AP)", Icon: Wallet, requiredPermission: "AP_PAYMENT_VIEW" },
+      //  { to: "/dashboard/ap-ar/payable", label: "Vendor Payments (AP)", Icon: Wallet, requiredPermission: "AP_PAYMENT_VIEW" },
+      
     { to: "/dashboard/ap-ar/receivable", label: "Customer Receipts (AR)", Icon: Receipt, requiredPermission: "AR_RECEIPT_VIEW" },
      
       { to: "/dashboard/receive-voucher", label: "Receive Voucher", Icon: Home, requiredPermission: "RECEIVE_VOUCHER_VIEW" },
-      { to: "/dashboard/payment-voucher", label: "Payment Voucher", Icon: FileText, requiredPermission: "PAYMENT_VOUCHER_VIEW" },
+     
       { to: "/dashboard/journal-voucher", label: "Journal Voucher", Icon: Plus, requiredPermission: "JOURNAL_VOUCHER_VIEW" },
       { to: "/dashboard/cash-Transfer", label: "Cash Transfer", Icon: Plus, requiredPermission: "CASH_TRANSFER_VIEW" },
     ],
@@ -473,7 +492,9 @@ export const NAV_ITEMS = [
     label: "Account Report",
     ItemIcon: BarChart3,
     links: [
-      { to: "/dashboard/income-expense-voucher-report", label: "Income Expense Voucher", Icon: FileText, requiredPermission: "INCOME_EXPENSE_VOUCHER_REPORT_VIEW" },
+      // { to: "/dashboard/income-expense-voucher-report", label: "Income Expense Voucher", Icon: FileText, requiredPermission: "INCOME_EXPENSE_VOUCHER_REPORT_VIEW" },
+    
+{ to: "/dashboard/income-voucher-report", label: "Income Voucher Report", Icon: FileText, requiredPermission: "INCOME_VOUCHER_REPORT_VIEW" },
       { to: "/dashboard/income-gl-report", label: "Income GL Report", Icon: ClipboardList, requiredPermission: "INCOME_GL_REPORT_VIEW" },
       { to: "/dashboard/expense-gl-report", label: "Expense GL Report", Icon: ClipboardList, requiredPermission: "EXPENSE_GL_REPORT_VIEW" },
       { to: "/dashboard/balance-sheet-report", label: "Balance Sheet Report", Icon: FileText, requiredPermission: "BALANCE_SHEET_REPORT_VIEW" },
@@ -512,7 +533,7 @@ export const NAV_ITEMS = [
     links: [
       { to: "/dashboard/chart-account", label: "Chart of Account", Icon: Wrench, requiredPermission: "CHART_ACCOUNT_VIEW" },
       { to: "/dashboard/customer", label: "Customer Info", Icon: Wrench, requiredPermission: "CUSTOMER_VIEW" },
-      { to: "/dashboard/supplier", label: "Supplier Info", Icon: Wrench, requiredPermission: "SUPPLIER_VIEW" },
+     
       { to: "/dashboard/item", label: "Item", Icon: ClipboardList, requiredPermission: "ITEM_VIEW" },
       { to: "/dashboard/farm-type", label: "Farm Type", Icon: FileText, requiredPermission: "FARM_TYPE_VIEW" },
       { to: "/dashboard/departments", label: "Departments", Icon: IconBuilding, requiredPermission: "DEPARTMENT_VIEW" },
