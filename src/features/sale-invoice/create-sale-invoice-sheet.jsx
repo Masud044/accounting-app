@@ -635,7 +635,8 @@ export default function CreateInvoicePage() {
     setIsDirty(true);
   };
 
-  const subtotal = lines.reduce((s, l) => s + Number(l.qty || 0) * Number(l.unitPrice || 0), 0);
+  // const subtotal = lines.reduce((s, l) => s + Number(l.qty || 0) * Number(l.unitPrice || 0), 0);
+  const subtotal = lines.reduce((s, l) => s + Number(l.saleQty || 0) * Number(l.unitPrice || 0), 0);
   const taxAmt = subtotal * (Number(taxRate || 0) / 100);
   const autoTotal = subtotal + taxAmt;
   const totalDue = manualTotal !== "" ? Number(manualTotal) : autoTotal;
@@ -888,7 +889,8 @@ export default function CreateInvoicePage() {
                 )}
 
                 {lines.map((line, idx) => {
-                  const amount = Number(line.qty || 0) * Number(line.unitPrice || 0);
+                  // const amount = Number(line.qty || 0) * Number(line.unitPrice || 0);
+                  const amount = Number(line.saleQty || 0) * Number(line.unitPrice || 0);
                   return (
                     <tr key={idx}>
                       <td className="px-1 py-1 w-32">
