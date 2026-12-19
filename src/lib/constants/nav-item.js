@@ -443,6 +443,19 @@ export const NAV_ITEMS = [
   ]
   },
 
+  {
+    label: "Receivable",
+    ItemIcon: Receipt,
+    links: [
+     { to: "/dashboard/ap-ar/receive-able", label: "Invoice", Icon: FileText, requiredPermission: "AR_RECEIPT_VIEW" },
+     { to: "/dashboard/ap-ar/receivable", label: "Advance/PreReceive", Icon: Receipt, requiredPermission: "AR_RECEIPT_VIEW" },
+     
+      { to: "/dashboard/receive-voucher", label: "Receive", Icon: Home, requiredPermission: "RECEIVE_VOUCHER_VIEW" },
+  { to: "/dashboard/customer", label: "Customer", Icon: Wrench, requiredPermission: "CUSTOMER_VIEW" },
+  ]
+  },
+
+
 
 
 
@@ -453,9 +466,7 @@ export const NAV_ITEMS = [
        { to: "/dashboard/home-table", label: "Approval Voucher", Icon: Home, requiredPermission: "HOME_VOUCHER_VIEW" },
       //  { to: "/dashboard/ap-ar/payable", label: "Vendor Payments (AP)", Icon: Wallet, requiredPermission: "AP_PAYMENT_VIEW" },
       
-    { to: "/dashboard/ap-ar/receivable", label: "Customer Receipts (AR)", Icon: Receipt, requiredPermission: "AR_RECEIPT_VIEW" },
-     
-      { to: "/dashboard/receive-voucher", label: "Receive Voucher", Icon: Home, requiredPermission: "RECEIVE_VOUCHER_VIEW" },
+   
      
       { to: "/dashboard/journal-voucher", label: "Journal Voucher", Icon: Plus, requiredPermission: "JOURNAL_VOUCHER_VIEW" },
       { to: "/dashboard/cash-Transfer", label: "Cash Transfer", Icon: Plus, requiredPermission: "CASH_TRANSFER_VIEW" },
@@ -532,7 +543,7 @@ export const NAV_ITEMS = [
     ItemIcon: Settings,
     links: [
       { to: "/dashboard/chart-account", label: "Chart of Account", Icon: Wrench, requiredPermission: "CHART_ACCOUNT_VIEW" },
-      { to: "/dashboard/customer", label: "Customer Info", Icon: Wrench, requiredPermission: "CUSTOMER_VIEW" },
+      
      
       { to: "/dashboard/item", label: "Item", Icon: ClipboardList, requiredPermission: "ITEM_VIEW" },
       { to: "/dashboard/farm-type", label: "Farm Type", Icon: FileText, requiredPermission: "FARM_TYPE_VIEW" },
