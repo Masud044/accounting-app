@@ -815,6 +815,8 @@ import IncomeVoucherPage from "./features/income-expense-voucher-report/income-p
 import ExpenseVoucherPage from "./features/income-expense-voucher-report/expense-page";
 import VendorPayments from "./features/ap-ar/pages/VendorPayments";
 import { PayableInvoiceCreate, PayableInvoiceEdit } from "./features/ap-ar/pages/payable-invoice/InvoiceFormPage";
+import ReceivableInvoices from "./features/ap-ar/pages/receivable-invoice/ReceivableInvoices";
+import { ReceivableInvoiceCreate, ReceivableInvoiceEdit } from "./features/ap-ar/pages/receivable-invoice/ReceivableInvoiceForm";
 
 // ── Dashboard Index — permission অনুযায়ী redirect (fully permission-based) ──
 const DashboardIndex = () => {
@@ -1656,6 +1658,28 @@ function App() {
     </ProtectedRoute>
   }
 />
+
+
+<Route path="ap-ar/receive-able"  element={
+    <ProtectedRoute anyPermission="AR_RECEIPT_VIEW">
+     <ReceivableInvoices />
+    </ProtectedRoute>
+  } 
+  />
+<Route path="ap-ar/receivable/new" element={ <ProtectedRoute anyPermission="AR_RECEIPT_VIEW">
+    <ReceivableInvoiceCreate />
+    </ProtectedRoute>} 
+    />
+
+<Route path="ap-ar/receive-able/edit/:invoiceId" element={<ProtectedRoute anyPermission="AR_RECEIPT_VIEW">
+     <ReceivableInvoiceEdit />
+    </ProtectedRoute>}
+     />
+
+
+
+
+
 <Route
   path="ap-ar/chart-of-accounts"
   element={
