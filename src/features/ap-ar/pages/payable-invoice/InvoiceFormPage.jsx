@@ -1181,11 +1181,16 @@ function InvoiceFormPage({ mode }) {
   useEffect(() => {
     if (!isEdit || !cur || editChecked) return;
     const inv = cur.invoices.find((i) => String(i.id) === String(invoiceId));
-    if (inv && Number(inv.paid) > 0.001) {
-      showToast('This invoice already has a payment, so it can no longer be edited.');
-      navigate(LIST);
-      return;
-    }
+    // if (inv && Number(inv.paid) > 0.001) {
+    //   showToast('This invoice already has a payment, so it can no longer be edited.');
+    //   navigate(LIST);
+    //   return;
+    // }
+    if (inv && bal(inv) <= 0.001) {
+  showToast('This invoice is fully paid, so it can no longer be edited.');
+  navigate(LIST);
+  return;
+}
     setEditChecked(true);
   }, [cur]); // eslint-disable-line react-hooks/exhaustive-deps
 

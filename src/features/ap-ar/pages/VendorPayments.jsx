@@ -3816,12 +3816,31 @@ const glRef = useValidatedGlDate('AP', refDt, setRefDt, (info) => showToast(glRe
                           <td className={TDN}>
                             <input className={`apar-input w-[104px] text-right ${MONO}`} type="number" min="0" max={b} step="0.01" disabled={!on} value={on ? sel[i.id] : ''} onChange={(e) => on && setInvoiceAmount(i, e.target.value)} />
                           </td>
-                          <td className={TD}>
+                          {/* <td className={TD}>
                             <div className="flex items-center justify-end gap-[8px]">
                               <AttachmentsButton entityType="AP_INVOICE" entityId={i.id} />
                               {canCancel && <button type="button" className={XLINK} onClick={() => cancelInvoice(i.id)}>Cancel</button>}
                             </div>
-                          </td>
+                          </td> */}
+                          <td className={TD}>
+  <div className="flex items-center justify-end gap-[8px]">
+    {st[0] === 'Paid' && (
+      <button
+        type="button"
+        title="View invoice"
+        aria-label="View invoice"
+        className="cursor-pointer bg-transparent p-0 text-apar-mute hover:text-apar-ink"
+        onClick={() => setViewTx({ sourceType: 'INVOICE', sourceId: i.id })}
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z" /><circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+    )}
+    <AttachmentsButton entityType="AP_INVOICE" entityId={i.id} />
+    {canCancel && <button type="button" className={XLINK} onClick={() => cancelInvoice(i.id)}>Cancel</button>}
+  </div>
+</td>
                         </tr>
                       );
                     })}
