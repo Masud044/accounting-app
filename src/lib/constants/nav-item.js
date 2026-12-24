@@ -553,7 +553,8 @@ export const NAV_ITEMS = [
       { to: "/dashboard/meeting-rooms", label: "Meeting Rooms", Icon: IconDoorEnter, requiredPermission: "MEETING_ROOM_VIEW" },
       
       { to: "/dashboard/chicken-shed", label: "Chicken Shade", Icon: Warehouse, requiredPermission: "CHICKEN_SHED_VIEW" },
-    { to: "/dashboard/chicken-mortality-reason", label: "Chicken Mortality Reason", Icon: ClipboardList, requiredPermission: "CHICKEN_MORTALITY_REASON_VIEW" },
+      { to: "/dashboard/chicken-mortality-reason", label: "Chicken Mortality Reason", Icon: ClipboardList, requiredPermission: "CHICKEN_MORTALITY_REASON_VIEW" },
+   { to: "/dashboard/chicken-type", label: "Chicken Type", Icon: Warehouse, requiredPermission: "CHICKEN_TYPE_VIEW" },
     ],
   },
 

@@ -817,6 +817,7 @@ import VendorPayments from "./features/ap-ar/pages/VendorPayments";
 import { PayableInvoiceCreate, PayableInvoiceEdit } from "./features/ap-ar/pages/payable-invoice/InvoiceFormPage";
 import ReceivableInvoices from "./features/ap-ar/pages/receivable-invoice/ReceivableInvoices";
 import { ReceivableInvoiceCreate, ReceivableInvoiceEdit } from "./features/ap-ar/pages/receivable-invoice/ReceivableInvoiceForm";
+import ChickenTypePage from "./features/chicken-type";
 
 // ── Dashboard Index — permission অনুযায়ী redirect (fully permission-based) ──
 const DashboardIndex = () => {
@@ -930,6 +931,16 @@ function App() {
   element={
     <ProtectedRoute anyPermission="CHICKEN_SHED_VIEW">
       <ChickenShedPage />
+    </ProtectedRoute>
+  }
+/>
+
+
+<Route
+  path="chicken-type"
+  element={
+    <ProtectedRoute anyPermission="CHICKEN_TYPE_VIEW">
+      <ChickenTypePage />
     </ProtectedRoute>
   }
 />

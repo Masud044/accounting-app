@@ -78,6 +78,7 @@ export const MODULE_OPTIONS = [
     { value: "Department", label: "Department" },
      { value: "Meeting Room", label: "Meeting Room" },
       { value: "Chicken Mortality Reason", label: "Chicken Mortality Reason" },
+      { value: "Chicken Type", label: "Chicken Type" },
 
        // AP / AR
   { value: "AP Payment", label: "Vendor Payments (AP)" },
