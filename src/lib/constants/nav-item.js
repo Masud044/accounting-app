@@ -451,6 +451,7 @@ export const NAV_ITEMS = [
      { to: "/dashboard/ap-ar/receivable", label: "Advance/PreReceive", Icon: Receipt, requiredPermission: "AR_RECEIPT_VIEW" },
      
       { to: "/dashboard/receive-voucher", label: "Receive", Icon: Home, requiredPermission: "RECEIVE_VOUCHER_VIEW" },
+       { to: "/dashboard/sale-invoice", label: "Sale Invoice", Icon: FileText, requiredPermission: "SALE_INVOICE_VIEW" },
   { to: "/dashboard/customer", label: "Customer", Icon: Wrench, requiredPermission: "CUSTOMER_VIEW" },
   { to: "/dashboard/income-voucher-report", label: "Income Voucher Report", Icon: FileText, requiredPermission: "INCOME_VOUCHER_REPORT_VIEW" },
   ]
@@ -478,7 +479,7 @@ export const NAV_ITEMS = [
     ItemIcon: Factory,
     links: [
       { to: "/dashboard/egg-production", label: "Egg Production", Icon: FileText, requiredPermission: "EGG_PRODUCTION_VIEW" },
-      { to: "/dashboard/sale-invoice", label: "Sale Invoice", Icon: FileText, requiredPermission: "SALE_INVOICE_VIEW" },
+     
       { to: "/dashboard/purchase-recognition", label: "Purchase Recognition", Icon: FileText, requiredPermission: "PURCHASE_RECOGNITION_VIEW" },
       { to: "/dashboard/chicken-project", label: "Chicken", Icon: FileText, requiredPermission: "CHICKEN_PROJECT_VIEW" },
       { to: "/dashboard/cow-project", label: "Cow", Icon: FileText, requiredPermission: "COW_PROJECT_VIEW" },
