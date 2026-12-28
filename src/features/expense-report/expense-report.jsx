@@ -749,17 +749,17 @@ const ExpenseStatementReport = () => {
   };
 
   const handleExportExcel = () => {
-    const sheet = [["Account Head", "GL Date", "Voucher No", "Account", "Amount", "Head Total"]];
+    const sheet = [["Account Head", "GL Date", "Voucher No", "Account", "Description", "Amount", "Head Total"]];
     rows.forEach((r) => {
-      sheet.push([r.ACCOUNT_HEAD, "", "", "", "", Number(r.AMOUNT)]);
+      sheet.push([r.ACCOUNT_HEAD, "", "", "", "", "", Number(r.AMOUNT)]);
       (r.DETAILS ?? []).forEach((d) =>
-        sheet.push(["", d.GL_DATE, d.VOUCHERNO, d.ACCOUNT_NAME, Number(d.AMOUNT), ""])
+        sheet.push(["", d.GL_DATE, d.VOUCHERNO, d.ACCOUNT_NAME, d.DESCRIPTION ?? "", Number(d.AMOUNT), ""])
       );
     });
-    sheet.push(["Total", "", "", "", "", total]);
+    sheet.push(["Total", "", "", "", "", "", total]);
 
     const ws = XLSX.utils.aoa_to_sheet(sheet);
-    ws["!cols"] = [{ wch: 45 }, { wch: 12 }, { wch: 18 }, { wch: 45 }, { wch: 15 }, { wch: 15 }];
+    ws["!cols"] = [{ wch: 45 }, { wch: 12 }, { wch: 18 }, { wch: 45 }, { wch: 45 }, { wch: 15 }, { wch: 15 }];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Expense Statement");
     XLSX.writeFile(wb, `Expense_Statement_${applied.fromDate}_to_${applied.toDate}.xlsx`);
@@ -859,19 +859,21 @@ const ExpenseStatementReport = () => {
                                 <table className="w-full text-xs">
                                   <thead className="text-gray-400">
                                     <tr>
-                                      <th className="py-1 text-left font-medium w-28">GL Date</th>
-                                      <th className="py-1 text-left font-medium w-44">Voucher No</th>
-                                      <th className="py-1 text-left font-medium">Account</th>
-                                      <th className="py-1 text-right font-medium w-32">Amount</th>
+                                      <th className="px-3 py-1 text-left font-medium w-24">GL Date</th>
+                                      <th className="px-3 py-1 text-left font-medium w-28">Voucher No</th>
+                                      <th className="px-3 py-1 text-left font-medium w-64">Account</th>
+                                      <th className="px-3 py-1 text-left font-medium">Description</th>
+                                      <th className="px-3 py-1 text-right font-medium w-32">Amount</th>
                                     </tr>
                                   </thead>
                                   <tbody className="text-gray-700">
                                     {(r.DETAILS ?? []).map((d) => (
                                       <tr key={d.KEY} className="border-t border-gray-200">
-                                        <td className="py-1.5">{d.GL_DATE}</td>
-                                        <td className="py-1.5">{d.VOUCHERNO}</td>
-                                        <td className="py-1.5">{d.ACCOUNT_NAME}</td>
-                                        <td className="py-1.5 text-right font-mono">{formatAmount(d.AMOUNT)}</td>
+                                        <td className="px-3 py-1.5 align-top whitespace-normal">{d.GL_DATE}</td>
+                                        <td className="px-3 py-1.5 align-top whitespace-normal">{d.VOUCHERNO}</td>
+                                        <td className="px-3 py-1.5 align-top whitespace-normal">{d.ACCOUNT_NAME}</td>
+                                        <td className="px-3 py-1.5 align-top whitespace-normal">{d.DESCRIPTION || "-"}</td>
+                                        <td className="px-3 py-1.5 align-top whitespace-normal text-right font-mono">{formatAmount(d.AMOUNT)}</td>
                                       </tr>
                                     ))}
                                   </tbody>
